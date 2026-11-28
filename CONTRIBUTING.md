@@ -80,6 +80,25 @@ the "Publishing" section of the README for the one-time PyPI
 trusted-publisher setup). Do not hand-edit a version string — `setup.py`
 reads `MSBUILD_EXTRACTOR_VERSION`, which CI sets from the tag.
 
+## Changing workflows (actions lockfile)
+
+Every action the workflows use is pinned to a commit in
+`.github/workflows/actions.lock`, and GitHub runs exactly those commits. The
+file is machine-generated: never edit it by hand. After adding, removing or
+changing a `uses:` line, or adding a workflow, regenerate it and commit it
+together with the workflow change:
+
+```bash
+gh extension install github/gh-actions-lock   # once
+gh actions-lock                                # update the lockfile
+gh actions-lock --verify                       # what CI checks
+```
+
+The `verify-lockfile` workflow fails pull requests whose lockfile is stale.
+Dependabot (`.github/dependabot.yml`) bumps actions weekly and updates the
+lockfile in the same pull request. Review lockfile diffs like code: a changed
+`commit:` is a change to what runs in CI.
+
 ## Building the wheel locally
 
 Requires the .NET 10 SDK. To *run* the built tool, also requires Visual
