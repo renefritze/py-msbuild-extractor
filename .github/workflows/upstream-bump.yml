@@ -43,7 +43,7 @@ jobs:
 
       - name: Checkout
         if: steps.gate.outputs.run == 'true'
-        uses: actions/checkout@v4.4.0
+        uses: actions/checkout@v7.0.1
 
       - name: Find latest upstream release
         if: steps.gate.outputs.run == 'true'
